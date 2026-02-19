@@ -1,0 +1,225 @@
+:root {
+  --bg: #0d0d0d;
+  --text: #e8e4df;
+  --text-muted: #6b6560;
+  --accent: #8a8078;
+  --greeting-color: #c8c2ba;
+  --font: 'Literata', Georgia, serif;
+  --fade-duration: 600ms;
+  --fade-easing: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+body[data-mode="morning"] {
+  --bg: #1a1208;
+  --text: #f0e4d0;
+  --text-muted: #8a7060;
+  --accent: #b08860;
+  --greeting-color: #c8a878;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 3rem;
+}
+
+.greeting {
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--greeting-color);
+  margin-bottom: 0.5rem;
+}
+
+.hint-zone {
+  height: 1.25rem;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+}
+
+.context-hint {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.context-hint.overflow {
+  opacity: 0;
+  transition: opacity 400ms var(--fade-easing);
+  pointer-events: none;
+}
+
+.context-hint.overflow.visible { opacity: 1; }
+
+/* Ghost "Begin." fades in slowly */
+.context-hint.overflow.ghost { transition: opacity 2s ease-in; }
+
+.textarea-wrapper {
+  margin-bottom: 2rem;
+}
+
+.content-input {
+  display: block;
+  width: 100%;
+  height: calc(1.5rem * 1.6 * 4);
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: none;
+  padding: 0;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.6;
+  overflow: hidden;
+}
+
+.content-input::placeholder { color: var(--text-muted); }
+
+
+.morning-content {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  margin-bottom: 2rem;
+  opacity: 0;
+  transition: opacity var(--fade-duration) var(--fade-easing);
+}
+
+.morning-content.visible { opacity: 1; }
+
+.note-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.frog {
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  line-height: calc(1.5rem * 1.6);
+  opacity: 0.45;
+  cursor: default;
+  user-select: none;
+  transition: opacity 200ms;
+}
+
+.frog:hover { opacity: 0.8; }
+
+.note-text {
+  flex: 1;
+  min-width: 0;
+  white-space: pre-wrap;
+}
+
+.footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.action-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--font);
+  -webkit-appearance: none;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  padding: 0;
+  cursor: default;
+  transition: color 200ms;
+}
+
+.action-btn:not(:disabled) {
+  color: var(--text);
+  cursor: pointer;
+}
+
+.action-btn:not(:disabled):hover { color: var(--accent); }
+
+.archive-link {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--font);
+  font-size: 0.75rem;
+  -webkit-appearance: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  transition: color 200ms;
+}
+
+.archive-link:hover { color: var(--accent); }
+
+.archive-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+}
+
+.archive-clear-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--font);
+  font-size: 0.75rem;
+  font-style: italic;
+  -webkit-appearance: none;
+  cursor: pointer;
+  padding: 0;
+  transition: color 200ms;
+}
+
+.archive-clear-btn:hover { color: var(--accent); }
+
+.archive-list {
+  overflow-y: auto;
+  flex: 1;
+  scrollbar-width: thin;
+  scrollbar-color: var(--text-muted) transparent;
+}
+
+.archive-list::-webkit-scrollbar { width: 4px; }
+.archive-list::-webkit-scrollbar-track { background: transparent; }
+.archive-list::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: 2px;
+  opacity: 0.5;
+}
+
+.archive-entry { margin-bottom: 2rem; }
+
+.archive-date {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.archive-content { font-size: 1rem; line-height: 1.5; white-space: pre-wrap; }
+
+.archive-empty { color: var(--text-muted); font-size: 1rem; }
