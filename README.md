@@ -12,6 +12,14 @@ No cloud. No sync. No account. No notifications. Just you, one thought, and the 
 
 The idea is simple: the act of writing forces you to decide what actually matters before you close your laptop. The act of reading it the next morning gives you a moment of intention before the day takes over. Done consistently, it becomes the quietest, most effective habit you can build.
 
+<img width="763" height="513" alt="image" src="https://github.com/user-attachments/assets/b4453cbe-8011-4acd-ae84-ce45ce98dfaa" />
+
+<img width="562" height="452" alt="image" src="https://github.com/user-attachments/assets/dc4fab65-9a9d-4ee1-8bea-8e2ae4afde7f" />
+
+<img width="562" height="452" alt="image" src="https://github.com/user-attachments/assets/fbcccc43-1823-4ee7-a3cd-d3a25b48a9b4" />
+
+
+
 ---
 
 ## Install
